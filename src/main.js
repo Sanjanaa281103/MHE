@@ -1,0 +1,413 @@
+/**
+ * Main Application Orchestrator
+ * Connects API/DataService with all visual chart components and user interactions.
+ */
+
+import { getApiConfig, saveApiConfig } from './api/config.js';
+import { dataService } from './api/dataService.js';
+
+import { renderDeptChart } from './components/deptChart.js';
+import { renderGenderChart } from './components/genderChart.js';
+import { renderSectionWisePAChart } from './components/sectionPaChart.js';
+import { renderEmpTypeChart } from './components/empTypeChart.js';
+import { renderGaugeChart } from './components/gaugeChart.js';
+import { renderMheLineChart } from './components/mheCharts.js';
+import { initDatePicker, parseDate, formatDate } from './components/datePicker.js';
+import { renderPlannerView } from './components/plannerView.js';
+
+// Application State
+const state = {
+  currentView: 'home', // 'home' | 'mhe' | 'planner'
+  filters: {
+    date: '25/08/2026',
+    shift: 'All Shifts',
+    division: 'All Divisions'
+  }
+};
+
+let datePickerInstance = null;
+
+/**
+ * Toast Notification Utility
+ */
+function showToast(message, duration = 3000) {
+  const toast = document.getElementById('toast-notification');
+  if (!toast) return;
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => {
+    toast.classList.remove('show');
+  }, duration);
+}
+
+/**
+ * Update UI API Status Badges
+ */
+function updateApiStatusIndicators() {
+  const config = getApiConfig();
+  const isMock = config.USE_MOCK_DATA;
+
+  const headerDot = document.getElementById('header-api-dot');
+  const sidebarDot = document.getElementById('sidebar-api-dot');
+  const headerLabel = document.getElementById('header-api-label');
+
+  if (isMock) {
+    if (headerDot) headerDot.className = 'api-status-dot';
+    if (sidebarDot) sidebarDot.className = 'api-status-dot';
+    if (headerLabel) headerLabel.textContent = 'Mock Data Mode';
+  } else {
+    if (headerDot) headerDot.className = 'api-status-dot live';
+    if (sidebarDot) sidebarDot.className = 'api-status-dot live';
+    if (headerLabel) headerLabel.textContent = 'Live API Mode';
+  }
+}
+
+/**
+ * Load and Render the Home Dashboard View (Image 1)
+ */
+async function loadHomeDashboard() {
+  try {
+    const data = await dataService.getHomeDashboardData(state.filters);
+
+    // 1. Dept. Employee Details
+    renderDeptChart('chart-dept-employees', data.deptEmployees);
+
+    // 2. Gender Split
+    renderGenderChart('chart-gender-split', data.genderSplit);
+
+    // 3. Section -Wise P Vs A
+    renderSectionWisePAChart('chart-section-pa', data.sectionWisePA);
+
+    // 4. Employee Type Distribution
+    renderEmpTypeChart('chart-employee-types', data.employeeTypeDistribution);
+
+    // 5. Absenteeism Gauge
+    renderGaugeChart('chart-absenteeism', {
+      percentage: data.absenteeism.percentage,
+      statusLabel: data.absenteeism.statusLabel || 'ATTENDANCE',
+      subHeader: data.absenteeism.metricTitle || 'OVERALL ATTENDANCE',
+      thresholds: data.absenteeism.thresholds,
+      colorType: data.absenteeism.colorType || 'green'
+    });
+
+    // 6. Attrition Gauge
+    renderGaugeChart('chart-attrition', {
+      percentage: data.attrition.percentage,
+      statusLabel: data.attrition.statusLabel || 'ATTRITION',
+      subHeader: data.attrition.metricTitle || 'OVERALL ATTENDANCE',
+      thresholds: data.attrition.thresholds,
+      colorType: data.attrition.colorType || 'red'
+    });
+
+  } catch (error) {
+    console.error('Error rendering Home Dashboard:', error);
+    showToast('Failed to load dashboard data. Check console.');
+  }
+}
+
+/**
+ * Load and Render the MHE Dashboard View (Image 2)
+ */
+async function loadMheDashboard() {
+  try {
+    const data = await dataService.getMheDashboardData(state.filters);
+
+    // Format dynamic month title based on chosen filter date
+    const curDate = parseDate(state.filters.date);
+    const monthShort = curDate.toLocaleString('en-US', { month: 'short' });
+    const yearShort = String(curDate.getFullYear()).slice(-2);
+    const monthSuffix = `${monthShort}'${yearShort}`;
+    const shiftLabel = state.filters.shift === 'All Shifts' ? '1st Shift' : state.filters.shift;
+
+    // 1. MP – 1st Shift (Hourly)
+    renderMheLineChart('chart-mhe-mp-hourly', {
+      title: `MP – ${shiftLabel}`,
+      labels: data.mpHourly.labels,
+      values: data.mpHourly.values,
+      isMonthly: false,
+      legendLabel: data.mpHourly.legendLabel || 'Manpower Present',
+      strokeColor: data.mpHourly.strokeColor || '#166589',
+      pointColor: data.mpHourly.pointColor || '#166589'
+    });
+
+    // 2. Manpower-Sep'26 (Monthly)
+    renderMheLineChart('chart-mhe-manpower-monthly', {
+      title: `Manpower-${monthSuffix}`,
+      labels: data.manpowerMonthly.labels,
+      values: data.manpowerMonthly.values,
+      isMonthly: true,
+      legendLabel: data.manpowerMonthly.legendLabel,
+      strokeColor: data.manpowerMonthly.strokeColor || '#166589',
+      pointColor: data.manpowerMonthly.pointColor || '#166589'
+    });
+
+    // 3. MHE (Hourly)
+    renderMheLineChart('chart-mhe-hourly', {
+      title: data.mheHourly.title,
+      labels: data.mheHourly.labels,
+      values: data.mheHourly.values,
+      isMonthly: false,
+      format: data.mheHourly.format || 'decimal',
+      strokeColor: data.mheHourly.strokeColor || '#166589',
+      pointColor: data.mheHourly.pointColor || '#166589'
+    });
+
+    // 4. MHE-Sep'26 (Monthly)
+    renderMheLineChart('chart-mhe-monthly', {
+      title: `MHE-${monthSuffix}`,
+      labels: data.mheMonthly.labels,
+      values: data.mheMonthly.values,
+      isMonthly: true,
+      format: data.mheMonthly.format || 'decimal',
+      strokeColor: data.mheMonthly.strokeColor || '#166589',
+      pointColor: data.mheMonthly.pointColor || '#166589'
+    });
+
+    // 5. Production (Hourly)
+    renderMheLineChart('chart-mhe-production-hourly', {
+      title: data.productionHourly.title,
+      labels: data.productionHourly.labels,
+      values: data.productionHourly.values,
+      isMonthly: false,
+      legendLabel: data.productionHourly.legendLabel || 'Production',
+      strokeColor: data.productionHourly.strokeColor || '#166589',
+      pointColor: data.productionHourly.pointColor || '#166589'
+    });
+
+    // 6. Production-Sep'26 (Monthly)
+    renderMheLineChart('chart-mhe-production-monthly', {
+      title: `Production-${monthSuffix}`,
+      labels: data.productionMonthly.labels,
+      values: data.productionMonthly.values,
+      isMonthly: true,
+      legendLabel: data.productionMonthly.legendLabel,
+      strokeColor: data.productionMonthly.strokeColor || '#166589',
+      pointColor: data.productionMonthly.pointColor || '#166589'
+    });
+
+  } catch (error) {
+    console.error('Error rendering MHE Dashboard:', error);
+    showToast('Failed to load MHE data.');
+  }
+}
+
+/**
+ * Load and Render Planner View
+ */
+function loadPlannerDashboard() {
+  renderPlannerView(state.filters);
+}
+
+/**
+ * Refresh whatever view is currently active with current filters
+ */
+function refreshActiveView() {
+  if (state.currentView === 'home') {
+    loadHomeDashboard();
+  } else if (state.currentView === 'mhe') {
+    loadMheDashboard();
+  } else if (state.currentView === 'planner') {
+    loadPlannerDashboard();
+  }
+}
+
+/**
+ * Switch Active View
+ */
+function switchView(viewName) {
+  state.currentView = viewName;
+
+  const btnHome = document.getElementById('nav-btn-home');
+  const btnMhe = document.getElementById('nav-btn-mhe');
+  const btnPlanner = document.getElementById('nav-btn-planner');
+
+  const panelHome = document.getElementById('view-home');
+  const panelMhe = document.getElementById('view-mhe');
+  const panelPlanner = document.getElementById('view-planner');
+
+  [btnHome, btnMhe, btnPlanner].forEach(b => b?.classList.remove('active'));
+  [panelHome, panelMhe, panelPlanner].forEach(p => p?.classList.remove('active'));
+
+  if (viewName === 'home') {
+    btnHome?.classList.add('active');
+    panelHome?.classList.add('active');
+    loadHomeDashboard();
+  } else if (viewName === 'mhe') {
+    btnMhe?.classList.add('active');
+    panelMhe?.classList.add('active');
+    loadMheDashboard();
+  } else if (viewName === 'planner') {
+    btnPlanner?.classList.add('active');
+    panelPlanner?.classList.add('active');
+    loadPlannerDashboard();
+    showToast('Switched to Planner Screen');
+  }
+}
+
+/**
+ * Attach Event Listeners
+ */
+function setupEventListeners() {
+  // Navigation Buttons
+  document.getElementById('nav-btn-home')?.addEventListener('click', () => switchView('home'));
+  document.getElementById('nav-btn-mhe')?.addEventListener('click', () => switchView('mhe'));
+  document.getElementById('nav-btn-planner')?.addEventListener('click', () => switchView('planner'));
+
+  // Initialize interactive calendar date picker
+  datePickerInstance = initDatePicker({
+    inputId: 'filter-date',
+    buttonId: 'btn-calendar',
+    initialDate: state.filters.date,
+    onChange: (formattedDate) => {
+      state.filters.date = formattedDate;
+      showToast(`Date updated: ${formattedDate}`);
+      refreshActiveView();
+    }
+  });
+
+  // Filter Apply Button
+  document.getElementById('btn-apply-filters')?.addEventListener('click', () => {
+    state.filters.date = document.getElementById('filter-date').value;
+    state.filters.shift = document.getElementById('filter-shift').value;
+    state.filters.division = document.getElementById('filter-division').value;
+
+    showToast(`Filters Applied: ${state.filters.date} | ${state.filters.shift} | ${state.filters.division}`);
+    refreshActiveView();
+  });
+
+  // Modal Controls
+  const modalOverlay = document.getElementById('api-modal-overlay');
+  const openModalBtn = document.getElementById('btn-open-api-settings');
+  const badgeApiMode = document.getElementById('badge-api-mode');
+  const closeModalBtn = document.getElementById('modal-close-btn');
+  const cancelModalBtn = document.getElementById('modal-cancel-btn');
+  const saveModalBtn = document.getElementById('modal-save-btn');
+  const testApiBtn = document.getElementById('btn-test-api');
+
+  const toggleMock = document.getElementById('toggle-use-mock');
+  const inputBaseUrl = document.getElementById('cfg-api-base-url');
+
+  const openModal = () => {
+    const config = getApiConfig();
+    toggleMock.checked = config.USE_MOCK_DATA;
+    inputBaseUrl.value = config.API_BASE_URL;
+    modalOverlay.classList.add('open');
+  };
+
+  const closeModal = () => {
+    modalOverlay.classList.remove('open');
+  };
+
+  openModalBtn?.addEventListener('click', openModal);
+  badgeApiMode?.addEventListener('click', openModal);
+  closeModalBtn?.addEventListener('click', closeModal);
+  cancelModalBtn?.addEventListener('click', closeModal);
+
+  modalOverlay?.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  // Save Settings
+  saveModalBtn?.addEventListener('click', () => {
+    const newConfig = {
+      USE_MOCK_DATA: toggleMock.checked,
+      API_BASE_URL: inputBaseUrl.value.trim()
+    };
+    saveApiConfig(newConfig);
+    updateApiStatusIndicators();
+    closeModal();
+    showToast(newConfig.USE_MOCK_DATA ? 'Switched to Dummy Mock Data' : 'Switched to Live API Mode');
+
+    // Reload current view with updated source
+    if (state.currentView === 'home') {
+      loadHomeDashboard();
+    } else {
+      loadMheDashboard();
+    }
+  });
+
+  // Test API Connection
+  testApiBtn?.addEventListener('click', async () => {
+    const testUrl = inputBaseUrl.value.trim();
+    if (!testUrl) {
+      alert('Please enter a Backend Base URL to test.');
+      return;
+    }
+    testApiBtn.textContent = 'Testing...';
+    try {
+      const res = await fetch(`${testUrl}/dashboard/dept-employees`, { method: 'GET', mode: 'cors' });
+      if (res.ok) {
+        alert(`API Connection Successful! Status: ${res.status}`);
+      } else {
+        alert(`API responded with status: ${res.status} (${res.statusText})`);
+      }
+    } catch (err) {
+      alert(`Could not connect to ${testUrl}. Error: ${err.message}\nMake sure CORS is enabled and server is running.`);
+    } finally {
+      testApiBtn.textContent = 'Test Connection';
+    }
+  });
+
+  // Listen for config changes
+  window.addEventListener('api-config-changed', () => {
+    updateApiStatusIndicators();
+  });
+}
+
+/**
+ * Initialize Filters dynamically from data service
+ */
+async function initializeFilters() {
+  try {
+    const res = await dataService.getFilters();
+    if (res.success && res.data) {
+      const f = res.data;
+      const dateInput = document.getElementById('filter-date');
+      if (dateInput && f.displayDate) {
+        dateInput.value = f.displayDate;
+        state.filters.date = f.displayDate;
+        if (datePickerInstance) {
+          datePickerInstance.setDate(f.displayDate);
+        }
+      }
+
+      const shiftSelect = document.getElementById('filter-shift');
+      if (shiftSelect && Array.isArray(f.availableShifts)) {
+        const cur = shiftSelect.value;
+        shiftSelect.innerHTML = f.availableShifts.map(s => 
+          `<option value="${s}" ${s === (cur || f.selectedShift) ? 'selected' : ''}>${s}</option>`
+        ).join('');
+        state.filters.shift = shiftSelect.value;
+      }
+
+      const divSelect = document.getElementById('filter-division');
+      if (divSelect && Array.isArray(f.availableDivisions)) {
+        const cur = divSelect.value;
+        divSelect.innerHTML = f.availableDivisions.map(d => 
+          `<option value="${d}" ${d === (cur || f.selectedDivision) ? 'selected' : ''}>${d}</option>`
+        ).join('');
+        state.filters.division = divSelect.value;
+      }
+    }
+  } catch (err) {
+    console.warn('Failed to initialize dynamic filters:', err);
+  }
+}
+
+/**
+ * Initialize Application
+ */
+async function initApp() {
+  updateApiStatusIndicators();
+  setupEventListeners();
+  await initializeFilters();
+  loadHomeDashboard();
+}
+
+// Kick off when DOM is ready
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initApp);
+} else {
+  initApp();
+}
+

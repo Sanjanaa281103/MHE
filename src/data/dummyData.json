@@ -1,0 +1,172 @@
+{
+  "filters": {
+    "date": "2026-08-25",
+    "displayDate": "25/08/2026",
+    "selectedShift": "All Shifts",
+    "selectedDivision": "All Divisions",
+    "availableShifts": ["All Shifts", "1st Shift", "2nd Shift", "3rd Shift"],
+    "availableDivisions": ["All Divisions", "GD", "TNGA", "Plant"]
+  },
+  "home": {
+    "deptEmployees": {
+      "totalPlant": 581,
+      "columns": [
+        {
+          "id": 1,
+          "label": "1",
+          "total": 581,
+          "items": [
+            { "name": "Plant", "value": 581, "color": "#1b6187", "textColor": "#ffffff" }
+          ]
+        },
+        {
+          "id": 2,
+          "label": "2",
+          "total": 581,
+          "items": [
+            { "name": "TNGA", "value": 311, "color": "#236f33", "textColor": "#ffffff" },
+            { "name": "GD", "value": 270, "color": "#d9652a", "textColor": "#ffffff" }
+          ]
+        },
+        {
+          "id": 3,
+          "label": "3",
+          "total": 581,
+          "items": [
+            { "name": "TNGA Line Supply", "value": 26, "color": "#334e48", "textColor": "#ffffff" },
+            { "name": "TNGA Mcing", "value": 57, "color": "#8c3e18", "textColor": "#ffffff" },
+            { "name": "TNGA Assly", "value": 228, "color": "#183f58", "textColor": "#ffffff" },
+            { "name": "GD Line Supply", "value": 24, "color": "#82c341", "textColor": "#ffffff" },
+            { "name": "GD Mcing", "value": 128, "color": "#9e2a87", "textColor": "#ffffff" },
+            { "name": "GD Assly", "value": 118, "color": "#00a8e8", "textColor": "#ffffff" }
+          ]
+        }
+      ],
+      "legend": [
+        { "name": "TNGA Line Supply", "color": "#334e48" },
+        { "name": "TNGA Mcing", "color": "#8c3e18" },
+        { "name": "TNGA Assly", "color": "#183f58" },
+        { "name": "GD Line Supply", "color": "#82c341" },
+        { "name": "GD Mcing", "color": "#9e2a87" },
+        { "name": "GD Assly", "color": "#00a8e8" },
+        { "name": "TNGA", "color": "#236f33" },
+        { "name": "GD", "color": "#d9652a" },
+        { "name": "Plant", "color": "#1b6187" }
+      ]
+    },
+    "genderSplit": {
+      "female": 80,
+      "male": 140,
+      "totalEmployees": 220,
+      "femalePercentage": 36,
+      "malePercentage": 64
+    },
+    "sectionWisePA": {
+      "categories": ["GD M/C", "GD Assy", "TNGA\nAssy", "TNGA\nM/C"],
+      "planned": [120, 150, 180, 130],
+      "actual": [115, 142, 175, 125]
+    },
+    "employeeTypeDistribution": {
+      "categories": ["WT", "TL", "GL", "AM"],
+      "counts": [100, 25, 12, 8],
+      "color": "#00a651"
+    },
+    "absenteeism": {
+      "metricTitle": "OVERALL ATTENDANCE",
+      "percentage": 87,
+      "statusLabel": "ATTENDANCE",
+      "colorType": "green",
+      "thresholds": [
+        { "min": 0, "max": 75, "label": "0% - 75% (LOW)", "color": "#e52b20" },
+        { "min": 75, "max": 85, "label": "75% - 85% (MODERATE)", "color": "#fdb813" },
+        { "min": 85, "max": 100, "label": "85% - 100% (HIGH)", "color": "#1e7e34" }
+      ]
+    },
+    "attrition": {
+      "metricTitle": "OVERALL ATTENDANCE",
+      "percentage": 30,
+      "statusLabel": "ATTRITION",
+      "colorType": "red",
+      "thresholds": [
+        { "min": 0, "max": 75, "label": "0% - 75% (LOW)", "color": "#e52b20" },
+        { "min": 75, "max": 85, "label": "75% - 85% (MODERATE)", "color": "#fdb813" },
+        { "min": 85, "max": 100, "label": "85% - 100% (HIGH)", "color": "#1e7e34" }
+      ]
+    }
+  },
+  "mhe": {
+    "mpHourly": {
+      "title": "MP – 1st Shift",
+      "labels": ["07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      "values": [0, 150, 150, 150, 150, 150, 125, 125, 125, 125, 125],
+      "legendLabel": "Manpower Present",
+      "strokeColor": "#166589",
+      "pointColor": "#166589"
+    },
+    "manpowerMonthly": {
+      "title": "Manpower-Sep'26",
+      "labels": [
+        "Sept\n1", "Sept\n2", "Sept\n3", "Sept\n4", "Sept\n5",
+        "Sept\n8", "Sept\n9", "Sept\n10", "Sept\n11", "Sept\n12",
+        "Sept\n15", "Sept\n16", "Sept\n17", "Sept\n18", "Sept\n19",
+        "Sept\n22", "Sept\n23", "Sept\n24", "Sept\n25", "Sept\n26",
+        "Sept\n29", "Sept\n30"
+      ],
+      "values": [
+        300, 250, 288, 266, 320, 280, 266, 267, 288, 289, 267,
+        320, 269, 285, 320, 321, 311, 288, 275, 267, 289, 287
+      ],
+      "strokeColor": "#166589",
+      "pointColor": "#166589"
+    },
+    "mheHourly": {
+      "title": "MHE",
+      "labels": ["07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      "values": [null, 4.3, 4.4, 4.3, 4.2, 4.5, 4.3, 4.2, 4.1, 4.2, 4.5],
+      "strokeColor": "#166589",
+      "pointColor": "#166589",
+      "format": "decimal"
+    },
+    "mheMonthly": {
+      "title": "MHE-Sep'26",
+      "labels": [
+        "Sept\n1", "Sept\n2", "Sept\n3", "Sept\n4", "Sept\n5",
+        "Sept\n8", "Sept\n9", "Sept\n10", "Sept\n11", "Sept\n12",
+        "Sept\n15", "Sept\n16", "Sept\n17", "Sept\n18", "Sept\n19",
+        "Sept\n22", "Sept\n23", "Sept\n24", "Sept\n25", "Sept\n26",
+        "Sept\n29", "Sept\n30"
+      ],
+      "values": [
+        4.2, 4.3, 4.1, 4.5, 4.0, 4.3, 4.2, 4.5, 4.1, 4.3, 4.5,
+        4.0, 4.1, 4.2, 4.5, 4.1, 4.1, 4.3, 4.5, 4.3, 4.5, 4.3
+      ],
+      "strokeColor": "#166589",
+      "pointColor": "#166589",
+      "format": "decimal"
+    },
+    "productionHourly": {
+      "title": "Production",
+      "labels": ["07:00", "08:00", "09:00", "10:00", "11:00", "12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      "values": [0, 120, 140, 160, 170, 190, 210, 230, 250, 260, 280],
+      "legendLabel": "Production",
+      "strokeColor": "#166589",
+      "pointColor": "#166589"
+    },
+    "productionMonthly": {
+      "title": "Production-Sep'26",
+      "labels": [
+        "Sept\n1", "Sept\n2", "Sept\n3", "Sept\n4", "Sept\n5",
+        "Sept\n8", "Sept\n9", "Sept\n10", "Sept\n11", "Sept\n12",
+        "Sept\n15", "Sept\n16", "Sept\n17", "Sept\n18", "Sept\n19",
+        "Sept\n22", "Sept\n23", "Sept\n24", "Sept\n25", "Sept\n26",
+        "Sept\n29", "Sept\n30"
+      ],
+      "values": [
+        120, 140, 160, 170, 190, 210, 230, 250, 260, 280, 281,
+        282, 250, 251, 252, 260, 261, 210, 211, 212, 280, 280
+      ],
+      "strokeColor": "#166589",
+      "pointColor": "#166589"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 45" width="160" height="45">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0b4a78"/>
+      <stop offset="100%" stop-color="#126b9e"/>
+    </linearGradient>
+    <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff7a00"/>
+      <stop offset="100%" stop-color="#ff4500"/>
+    </linearGradient>
+  </defs>
+  <!-- Main TTE Stylized Logotype -->
+  <g transform="skewX(-14)">
+    <text x="14" y="32" font-family="'Arial Black', 'Impact', sans-serif" font-weight="900" font-size="34" fill="url(#blueGrad)" letter-spacing="-1.5">TTE</text>
+    <!-- Dynamic Swoosh underline -->
+    <path d="M 12 37 Q 55 43 90 35 Q 115 29 118 27" fill="none" stroke="url(#orangeGrad)" stroke-width="4.5" stroke-linecap="round"/>
+  </g>
+  <!-- cursive 'india' subscript -->
+  <text x="100" y="27" font-family="'Brush Script MT', 'Segoe Script', cursive, sans-serif" font-style="italic" font-weight="bold" font-size="19" fill="#ff5500">india</text>
+</svg>
