@@ -26,6 +26,7 @@ const state = {
 };
 
 let datePickerInstance = null;
+let autoRefreshTimer = null;
 
 /**
  * Toast Notification Utility
@@ -112,16 +113,25 @@ async function loadMheDashboard() {
   try {
     const data = await dataService.getMheDashboardData(state.filters);
 
+    // Update active MHE formula & Planned MHE badges
+    const formulaBadge = document.getElementById('mhe-active-formula-badge');
+    const targetBadge = document.getElementById('mhe-planned-target-badge');
+    if (formulaBadge && data.formula) formulaBadge.textContent = data.formula;
+    if (targetBadge && data.plannedMhe !== undefined) targetBadge.textContent = `${Number(data.plannedMhe).toFixed(2)} hrs`;
+
     // Format dynamic month title based on chosen filter date
     const curDate = parseDate(state.filters.date);
     const monthShort = curDate.toLocaleString('en-US', { month: 'short' });
     const yearShort = String(curDate.getFullYear()).slice(-2);
     const monthSuffix = `${monthShort}'${yearShort}`;
-    const shiftLabel = state.filters.shift === 'All Shifts' ? '1st Shift' : state.filters.shift;
+    const shiftLabel = state.filters.shift || 'All Shifts';
+    const divSuffix = state.filters.division && state.filters.division !== 'All Divisions'
+      ? ` (${state.filters.division})`
+      : '';
 
-    // 1. MP – 1st Shift (Hourly)
+    // 1. MP – Shift (Hourly)
     renderMheLineChart('chart-mhe-mp-hourly', {
-      title: `MP – ${shiftLabel}`,
+      title: `MP – ${shiftLabel}${divSuffix}`,
       labels: data.mpHourly.labels,
       values: data.mpHourly.values,
       isMonthly: false,
@@ -130,9 +140,9 @@ async function loadMheDashboard() {
       pointColor: data.mpHourly.pointColor || '#166589'
     });
 
-    // 2. Manpower-Sep'26 (Monthly)
+    // 2. Manpower-Month (Monthly)
     renderMheLineChart('chart-mhe-manpower-monthly', {
-      title: `Manpower-${monthSuffix}`,
+      title: `Manpower-${monthSuffix}${divSuffix}`,
       labels: data.manpowerMonthly.labels,
       values: data.manpowerMonthly.values,
       isMonthly: true,
@@ -143,7 +153,7 @@ async function loadMheDashboard() {
 
     // 3. MHE (Hourly)
     renderMheLineChart('chart-mhe-hourly', {
-      title: data.mheHourly.title,
+      title: `${data.mheHourly.title}${divSuffix}`,
       labels: data.mheHourly.labels,
       values: data.mheHourly.values,
       isMonthly: false,
@@ -152,9 +162,9 @@ async function loadMheDashboard() {
       pointColor: data.mheHourly.pointColor || '#166589'
     });
 
-    // 4. MHE-Sep'26 (Monthly)
+    // 4. MHE-Month (Monthly)
     renderMheLineChart('chart-mhe-monthly', {
-      title: `MHE-${monthSuffix}`,
+      title: `MHE-${monthSuffix}${divSuffix}`,
       labels: data.mheMonthly.labels,
       values: data.mheMonthly.values,
       isMonthly: true,
@@ -165,7 +175,7 @@ async function loadMheDashboard() {
 
     // 5. Production (Hourly)
     renderMheLineChart('chart-mhe-production-hourly', {
-      title: data.productionHourly.title,
+      title: `${data.productionHourly.title}${divSuffix}`,
       labels: data.productionHourly.labels,
       values: data.productionHourly.values,
       isMonthly: false,
@@ -174,9 +184,9 @@ async function loadMheDashboard() {
       pointColor: data.productionHourly.pointColor || '#166589'
     });
 
-    // 6. Production-Sep'26 (Monthly)
+    // 6. Production-Month (Monthly)
     renderMheLineChart('chart-mhe-production-monthly', {
-      title: `Production-${monthSuffix}`,
+      title: `Production-${monthSuffix}${divSuffix}`,
       labels: data.productionMonthly.labels,
       values: data.productionMonthly.values,
       isMonthly: true,
@@ -195,13 +205,24 @@ async function loadMheDashboard() {
  * Load and Render Planner View
  */
 function loadPlannerDashboard() {
-  renderPlannerView(state.filters);
+  renderPlannerView(state.filters, showToast);
+}
+
+/**
+ * Update header active filter summary chip
+ */
+function updateActiveFilterChip() {
+  const chip = document.getElementById('active-filter-chip');
+  if (chip) {
+    chip.textContent = `${state.filters.date} • ${state.filters.shift} • ${state.filters.division}`;
+  }
 }
 
 /**
  * Refresh whatever view is currently active with current filters
  */
 function refreshActiveView() {
+  updateActiveFilterChip();
   if (state.currentView === 'home') {
     loadHomeDashboard();
   } else if (state.currentView === 'mhe') {
@@ -245,6 +266,29 @@ function switchView(viewName) {
 }
 
 /**
+ * Sync state.filters from the current DOM filter inputs
+ */
+function syncFiltersFromDom() {
+  const dateInput = document.getElementById('filter-date');
+  const shiftSelect = document.getElementById('filter-shift');
+  const divSelect = document.getElementById('filter-division');
+
+  if (dateInput?.value) {
+    const parsed = parseDate(dateInput.value);
+    const formatted = formatDate(parsed);
+    if (formatted) {
+      dateInput.value = formatted;
+      state.filters.date = formatted;
+      if (datePickerInstance) {
+        datePickerInstance.setDate(formatted, true);
+      }
+    }
+  }
+  if (shiftSelect) state.filters.shift = shiftSelect.value;
+  if (divSelect) state.filters.division = divSelect.value;
+}
+
+/**
  * Attach Event Listeners
  */
 function setupEventListeners() {
@@ -259,19 +303,46 @@ function setupEventListeners() {
     buttonId: 'btn-calendar',
     initialDate: state.filters.date,
     onChange: (formattedDate) => {
+      syncFiltersFromDom();
       state.filters.date = formattedDate;
-      showToast(`Date updated: ${formattedDate}`);
+      showToast(`Filters Applied: ${state.filters.date} | ${state.filters.shift} | ${state.filters.division}`);
       refreshActiveView();
     }
   });
 
+  // Auto-apply when Shift or Division dropdown changes
+  const handleSelectChange = () => {
+    syncFiltersFromDom();
+    showToast(`Filters Applied: ${state.filters.date} | ${state.filters.shift} | ${state.filters.division}`);
+    refreshActiveView();
+  };
+  document.getElementById('filter-shift')?.addEventListener('change', handleSelectChange);
+  document.getElementById('filter-division')?.addEventListener('change', handleSelectChange);
+
   // Filter Apply Button
   document.getElementById('btn-apply-filters')?.addEventListener('click', () => {
-    state.filters.date = document.getElementById('filter-date').value;
-    state.filters.shift = document.getElementById('filter-shift').value;
-    state.filters.division = document.getElementById('filter-division').value;
-
+    syncFiltersFromDom();
     showToast(`Filters Applied: ${state.filters.date} | ${state.filters.shift} | ${state.filters.division}`);
+    refreshActiveView();
+  });
+
+  // Filter Reset Button
+  document.getElementById('btn-reset-filters')?.addEventListener('click', () => {
+    const defaultDate = '25/08/2026';
+    const defaultShift = 'All Shifts';
+    const defaultDivision = 'All Divisions';
+
+    const dateInput = document.getElementById('filter-date');
+    const shiftSelect = document.getElementById('filter-shift');
+    const divSelect = document.getElementById('filter-division');
+
+    if (dateInput) dateInput.value = defaultDate;
+    if (shiftSelect) shiftSelect.value = defaultShift;
+    if (divSelect) divSelect.value = defaultDivision;
+    if (datePickerInstance) datePickerInstance.setDate(defaultDate, true);
+
+    state.filters = { date: defaultDate, shift: defaultShift, division: defaultDivision };
+    showToast('Filters reset to default');
     refreshActiveView();
   });
 
@@ -319,11 +390,7 @@ function setupEventListeners() {
     showToast(newConfig.USE_MOCK_DATA ? 'Switched to Dummy Mock Data' : 'Switched to Live API Mode');
 
     // Reload current view with updated source
-    if (state.currentView === 'home') {
-      loadHomeDashboard();
-    } else {
-      loadMheDashboard();
-    }
+    refreshActiveView();
   });
 
   // Test API Connection
@@ -352,6 +419,30 @@ function setupEventListeners() {
   window.addEventListener('api-config-changed', () => {
     updateApiStatusIndicators();
   });
+
+  // Auto-refresh interval selector on MHE screen
+  document.getElementById('auto-refresh-select')?.addEventListener('change', (e) => {
+    const ms = parseInt(e.target.value, 10) || 0;
+    if (autoRefreshTimer) {
+      clearInterval(autoRefreshTimer);
+      autoRefreshTimer = null;
+    }
+    if (ms > 0) {
+      autoRefreshTimer = setInterval(() => {
+        refreshActiveView();
+      }, ms);
+      showToast(`Auto-refresh enabled (${ms / 1000}s)`);
+    } else {
+      showToast('Auto-refresh turned off');
+    }
+  });
+
+  // Refresh active view when Planner data updates
+  window.addEventListener('planner-plan-updated', () => {
+    if (state.currentView !== 'planner') {
+      refreshActiveView();
+    }
+  });
 }
 
 /**
@@ -367,7 +458,7 @@ async function initializeFilters() {
         dateInput.value = f.displayDate;
         state.filters.date = f.displayDate;
         if (datePickerInstance) {
-          datePickerInstance.setDate(f.displayDate);
+          datePickerInstance.setDate(f.displayDate, true);
         }
       }
 
@@ -401,6 +492,7 @@ async function initApp() {
   updateApiStatusIndicators();
   setupEventListeners();
   await initializeFilters();
+  updateActiveFilterChip();
   loadHomeDashboard();
 }
 

@@ -22,6 +22,14 @@ export function renderGenderChart(containerId, data = {}) {
   const maleDash = (Math.max(0, Math.min(100, malePct)) / 100) * circ;
   const femaleDash = Math.max(0, circ - maleDash);
 
+  // Position percentage labels at the exact midpoint of each arc (top = -PI/2, clockwise)
+  const maleMidAngle = (-0.5 + (malePct / 100)) * Math.PI;
+  const femaleMidAngle = (-0.5 + (2 * malePct + femalePct) / 100) * Math.PI;
+  const maleLabelX = (95 + r * Math.cos(maleMidAngle)).toFixed(1);
+  const maleLabelY = (95 + r * Math.sin(maleMidAngle) + 4).toFixed(1);
+  const femaleLabelX = (95 + r * Math.cos(femaleMidAngle)).toFixed(1);
+  const femaleLabelY = (95 + r * Math.sin(femaleMidAngle) + 4).toFixed(1);
+
   container.innerHTML = `
     <div class="gender-chart-wrapper">
       <div class="donut-container">
@@ -44,11 +52,12 @@ export function renderGenderChart(containerId, data = {}) {
                   stroke-dashoffset="-${maleDash}"
                   transform="rotate(-90 95 95)" />
 
-          <!-- Percentage Labels on the Donut ring -->
-          <!-- Male % (Green side, Left) -->
-          <text x="38" y="99" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">${malePct}%</text>
-          <!-- Female % (Blue side, Right) -->
-          <text x="145" y="68" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">${femalePct}%</text>
+          <!-- Subtle Inner Ring -->
+          <circle cx="95" cy="95" r="46" fill="none" stroke="#f1f5f9" stroke-width="1.5" />
+
+          <!-- Percentage Labels centered on each Donut arc -->
+          ${malePct >= 6 ? `<text x="${maleLabelX}" y="${maleLabelY}" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle">${malePct}%</text>` : ''}
+          ${femalePct >= 6 ? `<text x="${femaleLabelX}" y="${femaleLabelY}" fill="#ffffff" font-size="11.5" font-weight="bold" text-anchor="middle">${femalePct}%</text>` : ''}
 
           <!-- Inside Icons Group: Male (Green) & Female (Blue) -->
           <g transform="translate(68, 62)">
@@ -73,7 +82,7 @@ export function renderGenderChart(containerId, data = {}) {
           <div class="metric-num female-num">${femaleCount}</div>
         </div>
 
-        <div class="metric-block">
+        <div class="metric-block metric-total">
           <div class="metric-title total-label">Total Employees</div>
           <div class="metric-num total-num">${total}</div>
         </div>

@@ -5,6 +5,21 @@
 
 import { getApiConfig } from './config.js';
 import { mockDashboardData } from './mockData.js';
+import {
+  getFilteredDeptEmployees,
+  getFilteredGenderSplit,
+  getFilteredSectionWisePA,
+  getFilteredEmployeeTypes,
+  getFilteredAbsenteeism,
+  getFilteredAttrition,
+  getFilteredMheData,
+  getFilteredPlannerData
+} from './filterEngine.js';
+import {
+  savePlannerConfig,
+  saveStationOverrides,
+  saveMonthlyDailyPlan
+} from './plannerStore.js';
 
 /**
  * Generic request handler with timeout and error handling
@@ -72,15 +87,15 @@ export const dataService = {
   async getDeptEmployees(filters = {}) {
     const config = getApiConfig();
     if (config.USE_MOCK_DATA) {
-      return { success: true, data: mockDashboardData.deptEmployees, source: 'MOCK_DATA' };
+      return { success: true, data: getFilteredDeptEmployees(filters), source: 'MOCK_DATA' };
     }
 
     const res = await requestApi(config.ENDPOINTS.DEPT_EMPLOYEES, filters);
     if (res.success) return res;
-    
+
     // Fallback to mock data with warning if backend isn't reached
     console.warn('[DataService] API call failed, falling back to mock data for Dept Employees');
-    return { success: true, data: mockDashboardData.deptEmployees, source: 'FALLBACK_MOCK', error: res.error };
+    return { success: true, data: getFilteredDeptEmployees(filters), source: 'FALLBACK_MOCK', error: res.error };
   },
 
   /**
@@ -89,12 +104,12 @@ export const dataService = {
   async getGenderSplit(filters = {}) {
     const config = getApiConfig();
     if (config.USE_MOCK_DATA) {
-      return { success: true, data: mockDashboardData.genderSplit, source: 'MOCK_DATA' };
+      return { success: true, data: getFilteredGenderSplit(filters), source: 'MOCK_DATA' };
     }
 
     const res = await requestApi(config.ENDPOINTS.GENDER_SPLIT, filters);
     if (res.success) return res;
-    return { success: true, data: mockDashboardData.genderSplit, source: 'FALLBACK_MOCK', error: res.error };
+    return { success: true, data: getFilteredGenderSplit(filters), source: 'FALLBACK_MOCK', error: res.error };
   },
 
   /**
@@ -103,12 +118,12 @@ export const dataService = {
   async getSectionWisePA(filters = {}) {
     const config = getApiConfig();
     if (config.USE_MOCK_DATA) {
-      return { success: true, data: mockDashboardData.sectionWisePA, source: 'MOCK_DATA' };
+      return { success: true, data: getFilteredSectionWisePA(mockDashboardData.sectionWisePA, filters), source: 'MOCK_DATA' };
     }
 
     const res = await requestApi(config.ENDPOINTS.SECTION_WISE_PA, filters);
     if (res.success) return res;
-    return { success: true, data: mockDashboardData.sectionWisePA, source: 'FALLBACK_MOCK', error: res.error };
+    return { success: true, data: getFilteredSectionWisePA(mockDashboardData.sectionWisePA, filters), source: 'FALLBACK_MOCK', error: res.error };
   },
 
   /**
@@ -117,12 +132,12 @@ export const dataService = {
   async getEmployeeTypeDistribution(filters = {}) {
     const config = getApiConfig();
     if (config.USE_MOCK_DATA) {
-      return { success: true, data: mockDashboardData.employeeTypeDistribution, source: 'MOCK_DATA' };
+      return { success: true, data: getFilteredEmployeeTypes(mockDashboardData.employeeTypeDistribution, filters), source: 'MOCK_DATA' };
     }
 
     const res = await requestApi(config.ENDPOINTS.EMPLOYEE_TYPE_DISTRIBUTION, filters);
     if (res.success) return res;
-    return { success: true, data: mockDashboardData.employeeTypeDistribution, source: 'FALLBACK_MOCK', error: res.error };
+    return { success: true, data: getFilteredEmployeeTypes(mockDashboardData.employeeTypeDistribution, filters), source: 'FALLBACK_MOCK', error: res.error };
   },
 
   /**
@@ -131,12 +146,12 @@ export const dataService = {
   async getAbsenteeism(filters = {}) {
     const config = getApiConfig();
     if (config.USE_MOCK_DATA) {
-      return { success: true, data: mockDashboardData.absenteeism, source: 'MOCK_DATA' };
+      return { success: true, data: getFilteredAbsenteeism(mockDashboardData.absenteeism, filters), source: 'MOCK_DATA' };
     }
 
     const res = await requestApi(config.ENDPOINTS.ABSENTEEISM, filters);
     if (res.success) return res;
-    return { success: true, data: mockDashboardData.absenteeism, source: 'FALLBACK_MOCK', error: res.error };
+    return { success: true, data: getFilteredAbsenteeism(mockDashboardData.absenteeism, filters), source: 'FALLBACK_MOCK', error: res.error };
   },
 
   /**
@@ -145,12 +160,12 @@ export const dataService = {
   async getAttrition(filters = {}) {
     const config = getApiConfig();
     if (config.USE_MOCK_DATA) {
-      return { success: true, data: mockDashboardData.attrition, source: 'MOCK_DATA' };
+      return { success: true, data: getFilteredAttrition(mockDashboardData.attrition, filters), source: 'MOCK_DATA' };
     }
 
     const res = await requestApi(config.ENDPOINTS.ATTRITION, filters);
     if (res.success) return res;
-    return { success: true, data: mockDashboardData.attrition, source: 'FALLBACK_MOCK', error: res.error };
+    return { success: true, data: getFilteredAttrition(mockDashboardData.attrition, filters), source: 'FALLBACK_MOCK', error: res.error };
   },
 
   /**
@@ -189,9 +204,11 @@ export const dataService = {
    */
   async getMheDashboardData(filters = {}) {
     const config = getApiConfig();
+    const filteredMockMhe = getFilteredMheData(mockDashboardData.mheView, filters);
+
     if (config.USE_MOCK_DATA) {
       return {
-        ...mockDashboardData.mheView,
+        ...filteredMockMhe,
         source: 'MOCK_DATA'
       };
     }
@@ -208,21 +225,77 @@ export const dataService = {
       ]);
 
       return {
-        mpHourly: mpH.success ? mpH.data : mockDashboardData.mheView.mpHourly,
-        manpowerMonthly: mpM.success ? mpM.data : mockDashboardData.mheView.manpowerMonthly,
-        mheHourly: mheH.success ? mheH.data : mockDashboardData.mheView.mheHourly,
-        mheMonthly: mheM.success ? mheM.data : mockDashboardData.mheView.mheMonthly,
-        productionHourly: prodH.success ? prodH.data : mockDashboardData.mheView.productionHourly,
-        productionMonthly: prodM.success ? prodM.data : mockDashboardData.mheView.productionMonthly,
+        mpHourly: mpH.success ? mpH.data : filteredMockMhe.mpHourly,
+        manpowerMonthly: mpM.success ? mpM.data : filteredMockMhe.manpowerMonthly,
+        mheHourly: mheH.success ? mheH.data : filteredMockMhe.mheHourly,
+        mheMonthly: mheM.success ? mheM.data : filteredMockMhe.mheMonthly,
+        productionHourly: prodH.success ? prodH.data : filteredMockMhe.productionHourly,
+        productionMonthly: prodM.success ? prodM.data : filteredMockMhe.productionMonthly,
         source: 'LIVE_API'
       };
     } catch (e) {
       console.warn('[DataService] Failed to load MHE data from API, using mock data:', e);
       return {
-        ...mockDashboardData.mheView,
+        ...filteredMockMhe,
         source: 'FALLBACK_MOCK',
         error: e.message
       };
     }
+  },
+
+  /**
+   * Fetch Planner Plan & Station Data (SQL DB / Local Store)
+   */
+  async getPlannerPlan(filters = {}) {
+    const config = getApiConfig();
+    if (config.USE_MOCK_DATA) {
+      return { success: true, data: getFilteredPlannerData(filters), source: 'MOCK_DATA' };
+    }
+    const res = await requestApi(config.ENDPOINTS.PLANNER_PLAN, filters);
+    if (res.success) return res;
+    return { success: true, data: getFilteredPlannerData(filters), source: 'FALLBACK_MOCK', error: res.error };
+  },
+
+  /**
+   * Save Planner Config, Station Plans, or Month-wise Daily Manpower Plan
+   */
+  async savePlannerPlan(payload = {}) {
+    const config = getApiConfig();
+
+    if (payload.mheFormula !== undefined || payload.plannedMhe !== undefined) {
+      const res = savePlannerConfig({
+        mheFormula: payload.mheFormula,
+        plannedMhe: payload.plannedMhe
+      });
+      if (!res.success) return res;
+    }
+
+    if (Array.isArray(payload.stationEntries) && payload.date) {
+      saveStationOverrides(payload.date, payload.stationEntries);
+    }
+
+    if (payload.monthlyDailyPlan) {
+      const { year, month, division, shift, dayMap } = payload.monthlyDailyPlan;
+      saveMonthlyDailyPlan(year, month, division, shift, dayMap);
+    }
+
+    if (!config.USE_MOCK_DATA) {
+      try {
+        const resp = await fetch(`${config.API_BASE_URL}${config.ENDPOINTS.PLANNER_PLAN}`, {
+          method: 'POST',
+          headers: config.HEADERS,
+          body: JSON.stringify(payload)
+        });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        return { success: true, source: 'LIVE_API' };
+      } catch (err) {
+        console.warn('[DataService] Failed to save plan to Live API, saved locally:', err);
+        return { success: true, source: 'LOCAL_FALLBACK', warning: err.message };
+      }
+    }
+
+    return { success: true, source: 'MOCK_DATA' };
   }
 };

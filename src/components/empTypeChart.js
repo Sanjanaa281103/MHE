@@ -52,8 +52,8 @@ export function renderEmpTypeChart(containerId, data = {}) {
   xTicks.forEach(tick => {
     const xPos = getX(tick);
     xGridHtml += `
-      <line x1="${xPos}" y1="${padding.top}" x2="${xPos}" y2="${padding.top + chartHeight}" stroke="#eaeaea" stroke-width="1" />
-      <text x="${xPos}" y="${padding.top + chartHeight + 16}" fill="#333" font-size="11" text-anchor="middle">${tick}</text>
+      <line x1="${xPos}" y1="${padding.top}" x2="${xPos}" y2="${padding.top + chartHeight}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+      <text x="${xPos}" y="${padding.top + chartHeight + 16}" fill="#64748b" font-size="11" font-weight="600" text-anchor="middle">${tick}</text>
     `;
   });
 
@@ -74,7 +74,7 @@ export function renderEmpTypeChart(containerId, data = {}) {
       <text x="${padding.left - 12}" y="${yCenter + 4}" fill="#222" font-size="12" font-weight="500" text-anchor="end">${cat}</text>
 
       <!-- Horizontal Bar -->
-      <rect x="${zeroX}" y="${barY}" width="${barW}" height="${barHeight}" fill="${barColor}" rx="1" />
+      <rect x="${zeroX}" y="${barY}" width="${barW}" height="${barHeight}" fill="url(#empBarGrad-${containerId})" rx="4" />
 
       <!-- Value text next to bar -->
       <text x="${zeroX + barW + 8}" y="${yCenter + 4}" fill="#222" font-size="12" font-weight="600">${val}</text>
@@ -84,6 +84,12 @@ export function renderEmpTypeChart(containerId, data = {}) {
   container.innerHTML = `
     <div class="emp-type-chart-container">
       <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="emp-svg" preserveAspectRatio="xMidYMid meet">
+        <defs>
+          <linearGradient id="empBarGrad-${containerId}" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#16a34a" />
+            <stop offset="100%" stop-color="#059669" />
+          </linearGradient>
+        </defs>
         ${xGridHtml}
         ${barsHtml}
       </svg>

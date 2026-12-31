@@ -5,7 +5,7 @@
     "selectedShift": "All Shifts",
     "selectedDivision": "All Divisions",
     "availableShifts": ["All Shifts", "1st Shift", "2nd Shift", "3rd Shift"],
-    "availableDivisions": ["All Divisions", "GD", "TNGA", "Plant"]
+    "availableDivisions": ["All Divisions", "GD", "TNGA", "Common"]
   },
   "home": {
     "deptEmployees": {
@@ -16,7 +16,7 @@
           "label": "1",
           "total": 581,
           "items": [
-            { "name": "Plant", "value": 581, "color": "#1b6187", "textColor": "#ffffff" }
+            { "name": "Overall", "value": 581, "color": "#1b6187", "textColor": "#ffffff" }
           ]
         },
         {
@@ -24,8 +24,9 @@
           "label": "2",
           "total": 581,
           "items": [
-            { "name": "TNGA", "value": 311, "color": "#236f33", "textColor": "#ffffff" },
-            { "name": "GD", "value": 270, "color": "#d9652a", "textColor": "#ffffff" }
+            { "name": "GD", "value": 230, "color": "#d9652a", "textColor": "#ffffff" },
+            { "name": "TNGA", "value": 251, "color": "#236f33", "textColor": "#ffffff" },
+            { "name": "Common", "value": 100, "color": "#5c4b8a", "textColor": "#ffffff" }
           ]
         },
         {
@@ -33,25 +34,62 @@
           "label": "3",
           "total": 581,
           "items": [
-            { "name": "TNGA Line Supply", "value": 26, "color": "#334e48", "textColor": "#ffffff" },
-            { "name": "TNGA Mcing", "value": 57, "color": "#8c3e18", "textColor": "#ffffff" },
-            { "name": "TNGA Assly", "value": 228, "color": "#183f58", "textColor": "#ffffff" },
-            { "name": "GD Line Supply", "value": 24, "color": "#82c341", "textColor": "#ffffff" },
-            { "name": "GD Mcing", "value": 128, "color": "#9e2a87", "textColor": "#ffffff" },
-            { "name": "GD Assly", "value": 118, "color": "#00a8e8", "textColor": "#ffffff" }
+            { "name": "GD Machining", "value": 105, "color": "#9e2a87", "textColor": "#ffffff" },
+            { "name": "GD Assembly", "value": 125, "color": "#00a8e8", "textColor": "#ffffff" },
+            { "name": "TNGA Machining", "value": 106, "color": "#8c3e18", "textColor": "#ffffff" },
+            { "name": "TNGA Assembly", "value": 145, "color": "#183f58", "textColor": "#ffffff" },
+            { "name": "Common", "value": 100, "color": "#5c4b8a", "textColor": "#ffffff" }
+          ]
+        },
+        {
+          "id": 4,
+          "label": "4",
+          "total": 581,
+          "items": [
+            { "name": "GD Block", "value": 38, "color": "#b71c1c", "textColor": "#ffffff" },
+            { "name": "GD Crank", "value": 34, "color": "#e65100", "textColor": "#ffffff" },
+            { "name": "GD Head", "value": 33, "color": "#ad1457", "textColor": "#ffffff" },
+            { "name": "GD Assembly 1", "value": 45, "color": "#0277bd", "textColor": "#ffffff" },
+            { "name": "GD Assembly 2", "value": 42, "color": "#00838f", "textColor": "#ffffff" },
+            { "name": "GD Assembly 3", "value": 38, "color": "#283593", "textColor": "#ffffff" },
+            { "name": "TNGA Block", "value": 38, "color": "#2e7d32", "textColor": "#ffffff" },
+            { "name": "TNGA Crank", "value": 35, "color": "#689f38", "textColor": "#ffffff" },
+            { "name": "TNGA Head", "value": 33, "color": "#00695c", "textColor": "#ffffff" },
+            { "name": "TNGA Assembly 1", "value": 52, "color": "#1565c0", "textColor": "#ffffff" },
+            { "name": "TNGA Assembly 2", "value": 48, "color": "#00897b", "textColor": "#ffffff" },
+            { "name": "TNGA Assembly 3", "value": 45, "color": "#37474f", "textColor": "#ffffff" },
+            { "name": "Tool Room", "value": 26, "color": "#6a1b9a", "textColor": "#ffffff" },
+            { "name": "MEG", "value": 25, "color": "#795548", "textColor": "#ffffff" },
+            { "name": "SFD", "value": 25, "color": "#9e9d24", "textColor": "#ffffff" },
+            { "name": "Manpower & Costing", "value": 24, "color": "#455a64", "textColor": "#ffffff" }
           ]
         }
       ],
       "legend": [
-        { "name": "TNGA Line Supply", "color": "#334e48" },
-        { "name": "TNGA Mcing", "color": "#8c3e18" },
-        { "name": "TNGA Assly", "color": "#183f58" },
-        { "name": "GD Line Supply", "color": "#82c341" },
-        { "name": "GD Mcing", "color": "#9e2a87" },
-        { "name": "GD Assly", "color": "#00a8e8" },
-        { "name": "TNGA", "color": "#236f33" },
+        { "name": "Overall", "color": "#1b6187" },
         { "name": "GD", "color": "#d9652a" },
-        { "name": "Plant", "color": "#1b6187" }
+        { "name": "TNGA", "color": "#236f33" },
+        { "name": "Common", "color": "#5c4b8a" },
+        { "name": "GD Machining", "color": "#9e2a87" },
+        { "name": "GD Assembly", "color": "#00a8e8" },
+        { "name": "TNGA Machining", "color": "#8c3e18" },
+        { "name": "TNGA Assembly", "color": "#183f58" },
+        { "name": "GD Block", "color": "#b71c1c" },
+        { "name": "GD Crank", "color": "#e65100" },
+        { "name": "GD Head", "color": "#ad1457" },
+        { "name": "GD Assembly 1", "color": "#0277bd" },
+        { "name": "GD Assembly 2", "color": "#00838f" },
+        { "name": "GD Assembly 3", "color": "#283593" },
+        { "name": "TNGA Block", "color": "#2e7d32" },
+        { "name": "TNGA Crank", "color": "#689f38" },
+        { "name": "TNGA Head", "color": "#00695c" },
+        { "name": "TNGA Assembly 1", "color": "#1565c0" },
+        { "name": "TNGA Assembly 2", "color": "#00897b" },
+        { "name": "TNGA Assembly 3", "color": "#37474f" },
+        { "name": "Tool Room", "color": "#6a1b9a" },
+        { "name": "MEG", "color": "#795548" },
+        { "name": "SFD", "color": "#9e9d24" },
+        { "name": "Manpower & Costing", "color": "#455a64" }
       ]
     },
     "genderSplit": {
@@ -83,7 +121,7 @@
       ]
     },
     "attrition": {
-      "metricTitle": "OVERALL ATTENDANCE",
+      "metricTitle": "OVERALL ATTRITION",
       "percentage": 30,
       "statusLabel": "ATTRITION",
       "colorType": "red",

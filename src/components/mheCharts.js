@@ -126,13 +126,13 @@ export function renderMheLineChart(containerId, options = {}) {
     const yPos = getY(tick);
     if (yPos !== null) {
       gridHtml += `
-        <line x1="${padding.left}" y1="${yPos}" x2="${svgWidth - padding.right}" y2="${yPos}" stroke="#ebebeb" stroke-width="1" />
-        <text x="${padding.left - 6}" y="${yPos + 4}" fill="#444" font-size="11" text-anchor="end">${isDecimal ? tick.toFixed(1) : tick}</text>
+        <line x1="${padding.left}" y1="${yPos}" x2="${svgWidth - padding.right}" y2="${yPos}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3" />
+        <text x="${padding.left - 6}" y="${yPos + 4}" fill="#64748b" font-size="10.5" font-weight="600" text-anchor="end">${isDecimal ? tick.toFixed(1) : tick}</text>
       `;
     }
   });
 
-  // Calculate polyline points
+  // Calculate polyline points & soft area fill path
   const validPoints = [];
   let pathD = '';
 
@@ -150,15 +150,20 @@ export function renderMheLineChart(containerId, options = {}) {
     }
   });
 
+  const baselineY = padding.top + chartHeight;
+  const areaD = validPoints.length > 1
+    ? `${pathD} L ${validPoints[validPoints.length - 1].x} ${baselineY} L ${validPoints[0].x} ${baselineY} Z`
+    : '';
+
   // Points and Value labels
   let pointsHtml = '';
   validPoints.forEach(p => {
     const valText = formatValue(p.val);
     pointsHtml += `
-      <!-- Point Circle -->
-      <circle cx="${p.x}" cy="${p.y}" r="3.5" fill="${pointColor}" />
+      <!-- Point Circle with crisp white ring -->
+      <circle cx="${p.x}" cy="${p.y}" r="4" fill="${pointColor}" stroke="#ffffff" stroke-width="1.5" />
       <!-- Value Text Above Point -->
-      <text x="${p.x}" y="${p.y - 7}" fill="#222" font-size="${isMonthly ? '9' : '10.5'}" font-weight="600" text-anchor="middle">${valText}</text>
+      <text x="${p.x}" y="${p.y - 8}" fill="#0f172a" font-size="${isMonthly ? '9' : '10.5'}" font-weight="700" text-anchor="middle">${valText}</text>
     `;
   });
 
@@ -192,12 +197,24 @@ export function renderMheLineChart(containerId, options = {}) {
     `;
   }
 
+  const gradId = `mheArea-${containerId}`;
+
   container.innerHTML = `
     <div class="mhe-chart-card-inner">
       <div class="mhe-chart-svg-wrap">
         <svg viewBox="0 0 ${svgWidth} ${svgHeight}" class="mhe-line-svg" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="${strokeColor}" stop-opacity="0.22" />
+              <stop offset="100%" stop-color="${strokeColor}" stop-opacity="0.01" />
+            </linearGradient>
+          </defs>
+
           <!-- Dynamic Grid Lines -->
           ${gridHtml}
+
+          <!-- Soft Area Fill -->
+          ${areaD ? `<path d="${areaD}" fill="url(#${gradId})" />` : ''}
           
           <!-- Line path -->
           <path d="${pathD}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />

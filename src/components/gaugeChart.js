@@ -90,19 +90,25 @@ export function renderGaugeChart(containerId, options = {}) {
     `;
   });
 
-  // Needle tip coordinates
+  // Needle tip & base coordinates for tapered pointer
   const needleDeg = pctToAngle(clampedPct);
   const needleRad = degToRad(needleDeg);
-  const needleLen = 80;
+  const perpRad = needleRad + Math.PI / 2;
+  const needleLen = 82;
+  const baseHalfW = 4.2;
   const tipX = cx + needleLen * Math.cos(needleRad);
   const tipY = cy - needleLen * Math.sin(needleRad);
+  const baseLeftX = cx + baseHalfW * Math.cos(perpRad);
+  const baseLeftY = cy - baseHalfW * Math.sin(perpRad);
+  const baseRightX = cx - baseHalfW * Math.cos(perpRad);
+  const baseRightY = cy + baseHalfW * Math.sin(perpRad);
 
   // Determine value color from zone or colorType option
-  let valueColor = '#1e7e34';
+  let valueColor = '#16a34a';
   if (options.colorType === 'red') {
-    valueColor = '#e52b20';
+    valueColor = '#dc2626';
   } else if (options.colorType === 'green') {
-    valueColor = '#1e7e34';
+    valueColor = '#16a34a';
   } else {
     const matchedZone = thresholds.find(z => clampedPct >= z.min && clampedPct <= z.max);
     if (matchedZone) valueColor = matchedZone.color;
@@ -124,23 +130,27 @@ export function renderGaugeChart(containerId, options = {}) {
       <div class="gauge-sub-header">${subHeader}</div>
       <div class="gauge-svg-wrap">
         <svg viewBox="0 0 300 170" class="gauge-svg">
+          <!-- Subtle inner guide arc -->
+          <path d="${describeArc(0, 100)}" fill="none" stroke="#f1f5f9" stroke-width="${strokeWidth + 6}" />
+
           <!-- Dynamic Threshold Zones -->
           ${zonesHtml}
 
           <!-- Dynamic Ticks -->
           ${ticksHtml}
 
-          <!-- Dial Needle -->
-          <line x1="${cx}" y1="${cy}" x2="${tipX}" y2="${tipY}" 
-                stroke="#1f2429" stroke-width="4.5" stroke-linecap="round" />
-          
+          <!-- Tapered Dial Needle -->
+          <polygon points="${baseLeftX.toFixed(1)},${baseLeftY.toFixed(1)} ${tipX.toFixed(1)},${tipY.toFixed(1)} ${baseRightX.toFixed(1)},${baseRightY.toFixed(1)}"
+                   fill="#0f172a" />
+
           <!-- Center Pivot Hub -->
-          <circle cx="${cx}" cy="${cy}" r="9" fill="#1f2429" />
-          <circle cx="${cx}" cy="${cy}" r="4" fill="#ffffff" />
+          <circle cx="${cx}" cy="${cy}" r="10" fill="#0f172a" />
+          <circle cx="${cx}" cy="${cy}" r="6" fill="#334155" />
+          <circle cx="${cx}" cy="${cy}" r="3.2" fill="#ffffff" />
 
           <!-- Central Value Text -->
-          <text x="${cx}" y="${cy - 48}" fill="${valueColor}" font-size="28" font-weight="900" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">${percentage}%</text>
-          <text x="${cx}" y="${cy - 30}" fill="#555" font-size="10.5" font-weight="700" letter-spacing="0.5" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">${statusLabel}</text>
+          <text x="${cx}" y="${cy - 48}" fill="${valueColor}" font-size="28" font-weight="900" text-anchor="middle" stroke="#ffffff" stroke-width="3.5" paint-order="stroke fill">${percentage}%</text>
+          <text x="${cx}" y="${cy - 30}" fill="#64748b" font-size="10.5" font-weight="700" letter-spacing="0.6" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke fill">${statusLabel}</text>
         </svg>
       </div>
 

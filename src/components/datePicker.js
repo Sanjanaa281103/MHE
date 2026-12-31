@@ -299,7 +299,7 @@ export function initDatePicker(options = {}) {
   /**
    * Apply selected date
    */
-  function applyDateSelection(newDate) {
+  function applyDateSelection(newDate, silent = false) {
     selectedDate = newDate;
     viewYear = newDate.getFullYear();
     viewMonth = newDate.getMonth();
@@ -307,12 +307,14 @@ export function initDatePicker(options = {}) {
     const formatted = formatDate(newDate);
     inputEl.value = formatted;
 
-    // Trigger DOM events
-    inputEl.dispatchEvent(new Event('input', { bubbles: true }));
-    inputEl.dispatchEvent(new Event('change', { bubbles: true }));
+    if (!silent) {
+      // Trigger DOM events
+      inputEl.dispatchEvent(new Event('input', { bubbles: true }));
+      inputEl.dispatchEvent(new Event('change', { bubbles: true }));
 
-    if (typeof onChange === 'function') {
-      onChange(formatted, newDate);
+      if (typeof onChange === 'function') {
+        onChange(formatted, newDate);
+      }
     }
   }
 
@@ -366,20 +368,31 @@ export function initDatePicker(options = {}) {
     });
   }
 
-  // Event: Manual typing in input
-  inputEl.addEventListener('blur', () => {
+  // Event: Manual typing in input (blur & Enter)
+  const commitManualInput = () => {
     const val = inputEl.value.trim();
-    if (val) {
-      const parsed = parseDate(val);
-      if (!isNaN(parsed.getTime())) {
-        selectedDate = parsed;
-        viewYear = parsed.getFullYear();
-        viewMonth = parsed.getMonth();
-        inputEl.value = formatDate(parsed);
-        if (typeof onChange === 'function') {
-          onChange(inputEl.value, parsed);
-        }
+    if (!val) return;
+    const parsed = parseDate(val);
+    if (!isNaN(parsed.getTime())) {
+      const formatted = formatDate(parsed);
+      const changed = formatted !== formatDate(selectedDate);
+      selectedDate = parsed;
+      viewYear = parsed.getFullYear();
+      viewMonth = parsed.getMonth();
+      inputEl.value = formatted;
+      if (isOpen) renderCalendar();
+      if (changed && typeof onChange === 'function') {
+        onChange(formatted, parsed);
       }
+    }
+  };
+
+  inputEl.addEventListener('blur', commitManualInput);
+  inputEl.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      commitManualInput();
+      closePopup();
     }
   });
 
@@ -401,9 +414,9 @@ export function initDatePicker(options = {}) {
     open: openPopup,
     close: closePopup,
     toggle: togglePopup,
-    setDate: (dateStr) => {
+    setDate: (dateStr, silent = false) => {
       const d = parseDate(dateStr);
-      applyDateSelection(d);
+      applyDateSelection(d, silent);
     },
     getDate: () => formatDate(selectedDate),
     getDateObject: () => new Date(selectedDate.getTime())

@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manhour Per Engine - Dashboard</title>
+  <title>Manhour Per Engine — TIEI India Dashboard</title>
+  <link rel="icon" type="image/png" href="/src/assets/tiei-logo.png">
   <link rel="stylesheet" href="/src/styles/main.css">
   <link rel="stylesheet" href="/src/styles/charts.css">
   <link rel="stylesheet" href="/src/styles/datepicker.css">
@@ -13,47 +14,55 @@
     
     <!-- ================= LEFT SIDEBAR ================= -->
     <aside class="sidebar">
-      <!-- TTE India Brand Logo -->
-      <div class="brand-logo-wrap" title="TTE India">
-        <img src="/src/assets/tte-logo.svg" alt="TTE India Logo" class="brand-svg">
+      <div class="sidebar-brand-stack">
+        <!-- TIEI India Brand Logo -->
+        <div class="brand-logo-wrap" title="TIEI India">
+          <img src="/src/assets/tiei-logo.png" alt="TIEI India Logo" class="brand-svg">
+        </div>
+
+        <!-- Pursuit for Excellence Emblem -->
+        <div class="badge-wrap" title="Pursuit for Excellence — TIEI India">
+          <img src="/src/assets/excellence-badge.svg" alt="Quality Excellence Emblem" class="excellence-badge-img">
+        </div>
       </div>
 
-      <!-- Pursuit for Excellence Emblem -->
-      <div class="badge-wrap">
-        <img src="/src/assets/excellence-badge.svg" alt="Quality Excellence Emblem" class="excellence-badge-img">
-      </div>
+      <div class="sidebar-divider"></div>
 
       <!-- Navigation Buttons -->
-      <nav class="nav-buttons-wrap">
+      <nav class="nav-buttons-wrap" aria-label="Main Navigation">
         <!-- Home Button -->
-        <button id="nav-btn-home" class="nav-btn active" title="Home Dashboard">
+        <button id="nav-btn-home" class="nav-btn active" title="Home Overview Dashboard">
           <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="#d32f2f">
-              <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 10.5 12 3l9 7.5"></path>
+              <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"></path>
             </svg>
           </span>
           <span>Home</span>
         </button>
 
         <!-- MHE Button -->
-        <button id="nav-btn-mhe" class="nav-btn" title="MHE Hourly & Monthly Details">
+        <button id="nav-btn-mhe" class="nav-btn" title="MHE Hourly & Monthly Analytics">
           <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="#333333">
-              <!-- Hardhat Worker & Gear Icon -->
-              <path d="M12 2a5 5 0 0 0-5 5v1H5a1 1 0 0 0-1 1v1h16V9a1 1 0 0 0-1-1h-2V7a5 5 0 0 0-5-5zm-3 9v2a3 3 0 0 0 6 0v-2h-6zm-4 4v5h14v-5H5z" fill="#f57c00"/>
-              <path d="M19 14l1.5 2.5-1 1.7-2.9-.6a5.5 5.5 0 0 1-1.6.9l-.5 2.9h-2l-.5-2.9a5.5 5.5 0 0 1-1.6-.9l-2.9.6-1-1.7 1.5-2.5-1.5-2.5 1-1.7 2.9.6c.5-.4 1-.7 1.6-.9l.5-2.9h2l.5 2.9c.6.2 1.1.5 1.6.9l2.9-.6 1 1.7-1.5 2.5z" fill="#455a64" opacity="0.8"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 3v18h18"></path>
+              <path d="m7 14 4-4 4 3 5-6"></path>
+              <circle cx="7" cy="14" r="1.2" fill="currentColor"></circle>
+              <circle cx="11" cy="10" r="1.2" fill="currentColor"></circle>
+              <circle cx="15" cy="13" r="1.2" fill="currentColor"></circle>
+              <circle cx="20" cy="7" r="1.2" fill="currentColor"></circle>
             </svg>
           </span>
           <span>MHE</span>
         </button>
 
         <!-- Planner Button -->
-        <button id="nav-btn-planner" class="nav-btn" title="Planner View">
+        <button id="nav-btn-planner" class="nav-btn" title="Production & Manpower Planner">
           <span class="nav-icon">
-            <svg viewBox="0 0 24 24" fill="#0288d1">
-              <!-- Planner User + Calendar Icon -->
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="#d87a16"/>
-              <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-2 .9-2 2v4h18V5c0-1.1-.89-2-2-2zm-7 8l1.5 1.5L16 10l-4.5 4.5L9 12l3-1z" fill="#fbc02d"/>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+              <path d="M8 2v4M16 2v4M3 9h18"></path>
+              <path d="m9 15 2 2 4-4"></path>
             </svg>
           </span>
           <span>Planner</span>
@@ -63,8 +72,11 @@
       <!-- Sidebar Footer: API Mode Control -->
       <div class="sidebar-footer">
         <button id="btn-open-api-settings" class="api-settings-trigger-btn" title="Configure API / View Live Data Status">
-          <span class="api-status-dot" id="sidebar-api-dot"></span>
-          <span>API Settings</span>
+          <span class="api-status-row">
+            <span class="api-status-dot" id="sidebar-api-dot"></span>
+            <span>API Settings</span>
+          </span>
+          <span class="api-sub-caption">Source Config</span>
         </button>
       </div>
     </aside>
@@ -74,54 +86,71 @@
       
       <!-- Top Title and Filters -->
       <header class="dashboard-header">
-        <h1 class="dashboard-title">Manhour Per Engine - Dashboard</h1>
-        
-        <div class="filters-bar">
-          <!-- Date Filter -->
-          <div class="filter-group">
-            <label class="filter-label" for="filter-date">DATE</label>
-            <div class="filter-input-wrap" id="datepicker-container">
-              <input type="text" id="filter-date" class="filter-date-input" value="25/08/2026" placeholder="DD/MM/YYYY" autocomplete="off" spellcheck="false" title="Click to choose a date">
-              <button class="calendar-icon-btn" id="btn-calendar" title="Select Date" type="button" aria-label="Open Calendar">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                  <line x1="16" y1="2" x2="16" y2="6"></line>
-                  <line x1="8" y1="2" x2="8" y2="6"></line>
-                  <line x1="3" y1="10" x2="21" y2="10"></line>
-                </svg>
-              </button>
+        <div class="header-top-row">
+          <div class="title-block">
+            <div class="title-eyebrow">TIEI INDIA • OPERATIONS INTELLIGENCE</div>
+            <h1 class="dashboard-title">
+              Manhour Per Engine <span class="title-accent-dash">—</span> <span class="title-highlight">Dashboard</span>
+            </h1>
+          </div>
+
+          <div class="header-meta-group">
+            <div id="active-filter-chip" class="active-filter-chip" title="Current active filter scope">
+              25/08/2026 • All Shifts • All Divisions
+            </div>
+            <!-- API Status Quick Badge -->
+            <div id="badge-api-mode" class="api-badge-indicator" title="Click to configure API integration">
+              <span class="api-status-dot" id="header-api-dot"></span>
+              <span id="header-api-label">Mock Data Mode</span>
             </div>
           </div>
+        </div>
+        
+        <div class="filters-bar-card">
+          <div class="filters-bar">
+            <!-- Date Filter -->
+            <div class="filter-group">
+              <label class="filter-label" for="filter-date">Date</label>
+              <div class="filter-input-wrap" id="datepicker-container">
+                <input type="text" id="filter-date" class="filter-date-input" value="25/08/2026" placeholder="DD/MM/YYYY" autocomplete="off" spellcheck="false" title="Click to choose a date">
+                <button class="calendar-icon-btn" id="btn-calendar" type="button" aria-label="Open Calendar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
 
-          <!-- Shift Filter -->
-          <div class="filter-group">
-            <label class="filter-label" for="filter-shift">SHIFT</label>
-            <select id="filter-shift" class="filter-select">
-              <option value="All Shifts">All Shifts</option>
-              <option value="1st Shift">1st Shift</option>
-              <option value="2nd Shift">2nd Shift</option>
-              <option value="3rd Shift">3rd Shift</option>
-            </select>
-          </div>
+            <!-- Shift Filter -->
+            <div class="filter-group">
+              <label class="filter-label" for="filter-shift">Shift</label>
+              <select id="filter-shift" class="filter-select">
+                <option value="All Shifts">All Shifts</option>
+                <option value="1st Shift">1st Shift</option>
+                <option value="2nd Shift">2nd Shift</option>
+                <option value="3rd Shift">3rd Shift</option>
+              </select>
+            </div>
 
-          <!-- Division Filter -->
-          <div class="filter-group">
-            <label class="filter-label" for="filter-division">DIVISION</label>
-            <select id="filter-division" class="filter-select">
-              <option value="All Divisions">All Divisions</option>
-              <option value="GD">GD</option>
-              <option value="TNGA">TNGA</option>
-              <option value="Plant">Plant</option>
-            </select>
-          </div>
+            <!-- Division Filter -->
+            <div class="filter-group">
+              <label class="filter-label" for="filter-division">Division</label>
+              <select id="filter-division" class="filter-select">
+                <option value="All Divisions">All Divisions</option>
+                <option value="GD">GD</option>
+                <option value="TNGA">TNGA</option>
+                <option value="Common">Common</option>
+              </select>
+            </div>
 
-          <!-- Apply Button -->
-          <button id="btn-apply-filters" class="btn-apply">APPLY</button>
-
-          <!-- API Status Quick Badge -->
-          <div id="badge-api-mode" class="api-badge-indicator" title="Click to configure API integration">
-            <span class="api-status-dot" id="header-api-dot"></span>
-            <span id="header-api-label">Mock Data Mode</span>
+            <!-- Action Buttons -->
+            <div class="filter-actions">
+              <button id="btn-apply-filters" class="btn-apply">APPLY</button>
+              <button id="btn-reset-filters" class="btn-reset" type="button" title="Reset filters to default">Reset</button>
+            </div>
           </div>
         </div>
       </header>
@@ -133,7 +162,11 @@
           <!-- Panel 1: Dept. Employee Details -->
           <div class="dashboard-card" id="card-dept-employees">
             <div class="card-header">
-              <h2 class="card-title">Dept. Employee Details</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-blue"></span>
+                <h2 class="card-title">Dept. Employee Details</h2>
+              </div>
+              <span class="card-tag">Headcount Split</span>
             </div>
             <div class="card-body" id="chart-dept-employees">
               <!-- Dynamically populated -->
@@ -143,7 +176,11 @@
           <!-- Panel 2: Gender Split -->
           <div class="dashboard-card" id="card-gender-split">
             <div class="card-header">
-              <h2 class="card-title">Gender Spilt</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-teal"></span>
+                <h2 class="card-title">Gender Split</h2>
+              </div>
+              <span class="card-tag">Diversity Ratio</span>
             </div>
             <div class="card-body" id="chart-gender-split">
               <!-- Dynamically populated -->
@@ -153,7 +190,11 @@
           <!-- Panel 3: Section -Wise P Vs A -->
           <div class="dashboard-card" id="card-section-pa">
             <div class="card-header">
-              <h2 class="card-title">Section –Wise P Vs A</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-orange"></span>
+                <h2 class="card-title">Section – Wise P Vs A</h2>
+              </div>
+              <span class="card-tag">Planned vs Actual</span>
             </div>
             <div class="card-body" id="chart-section-pa">
               <!-- Dynamically populated -->
@@ -163,7 +204,11 @@
           <!-- Panel 4: Employee Type Distribution -->
           <div class="dashboard-card" id="card-employee-types">
             <div class="card-header">
-              <h2 class="card-title">Employee Type Distribution</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-green"></span>
+                <h2 class="card-title">Employee Type Distribution</h2>
+              </div>
+              <span class="card-tag">Cadre Count</span>
             </div>
             <div class="card-body" id="chart-employee-types">
               <!-- Dynamically populated -->
@@ -173,7 +218,11 @@
           <!-- Panel 5: Absenteeism -->
           <div class="dashboard-card" id="card-absenteeism">
             <div class="card-header">
-              <h2 class="card-title">Absenteeism</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-emerald"></span>
+                <h2 class="card-title">Absenteeism</h2>
+              </div>
+              <span class="card-tag">Attendance KPI</span>
             </div>
             <div class="card-body" id="chart-absenteeism">
               <!-- Dynamically populated -->
@@ -183,7 +232,11 @@
           <!-- Panel 6: Attrition -->
           <div class="dashboard-card" id="card-attrition">
             <div class="card-header">
-              <h2 class="card-title">Attrition</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-red"></span>
+                <h2 class="card-title">Attrition</h2>
+              </div>
+              <span class="card-tag">Turnover KPI</span>
             </div>
             <div class="card-body" id="chart-attrition">
               <!-- Dynamically populated -->
@@ -195,20 +248,46 @@
 
       <!-- ================= VIEW 2: MHE DASHBOARD ================= -->
       <section id="view-mhe" class="view-panel">
+        <div class="mhe-formula-strip">
+          <div class="mhe-strip-item">
+            <span class="strip-label">Active MHE Formula:</span>
+            <code id="mhe-active-formula-badge" class="strip-code">(Manpower * 8) / Engines</code>
+          </div>
+          <div class="mhe-strip-item">
+            <span class="strip-label">Planned MHE Target:</span>
+            <span id="mhe-planned-target-badge" class="strip-target-pill">4.20 hrs</span>
+          </div>
+          <div class="mhe-strip-item mhe-auto-refresh-wrap">
+            <label class="strip-label" for="auto-refresh-select">Auto Refresh:</label>
+            <select id="auto-refresh-select" class="strip-select">
+              <option value="0">Off</option>
+              <option value="30000">30s</option>
+              <option value="60000">60s</option>
+            </select>
+          </div>
+        </div>
         <div class="mhe-grid">
           
-          <!-- MHE Panel 1: MP - 1st Shift -->
+          <!-- MHE Panel 1: MP - Shift -->
           <div class="dashboard-card mhe-card">
             <div class="card-header">
-              <h2 class="card-title">MP – 1<sup>st</sup> Shift</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-blue"></span>
+                <h2 class="card-title">MP – All Shifts</h2>
+              </div>
+              <span class="card-tag">Hourly</span>
             </div>
             <div class="card-body" id="chart-mhe-mp-hourly"></div>
           </div>
 
-          <!-- MHE Panel 2: Manpower-Sep'26 -->
+          <!-- MHE Panel 2: Manpower-Month -->
           <div class="dashboard-card mhe-card">
             <div class="card-header">
-              <h2 class="card-title">Manpower-Sep'26</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-blue"></span>
+                <h2 class="card-title">Manpower-Aug'26</h2>
+              </div>
+              <span class="card-tag">Monthly Trend</span>
             </div>
             <div class="card-body" id="chart-mhe-manpower-monthly"></div>
           </div>
@@ -216,15 +295,23 @@
           <!-- MHE Panel 3: MHE (Hourly) -->
           <div class="dashboard-card mhe-card">
             <div class="card-header">
-              <h2 class="card-title">MHE</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-orange"></span>
+                <h2 class="card-title">MHE</h2>
+              </div>
+              <span class="card-tag">Hourly</span>
             </div>
             <div class="card-body" id="chart-mhe-hourly"></div>
           </div>
 
-          <!-- MHE Panel 4: MHE-Sep'26 -->
+          <!-- MHE Panel 4: MHE-Month -->
           <div class="dashboard-card mhe-card">
             <div class="card-header">
-              <h2 class="card-title">MHE-Sep'26</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-orange"></span>
+                <h2 class="card-title">MHE-Aug'26</h2>
+              </div>
+              <span class="card-tag">Monthly Trend</span>
             </div>
             <div class="card-body" id="chart-mhe-monthly"></div>
           </div>
@@ -232,15 +319,23 @@
           <!-- MHE Panel 5: Production -->
           <div class="dashboard-card mhe-card">
             <div class="card-header">
-              <h2 class="card-title">Production</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-green"></span>
+                <h2 class="card-title">Production</h2>
+              </div>
+              <span class="card-tag">Hourly</span>
             </div>
             <div class="card-body" id="chart-mhe-production-hourly"></div>
           </div>
 
-          <!-- MHE Panel 6: Production-Sep'26 -->
+          <!-- MHE Panel 6: Production-Month -->
           <div class="dashboard-card mhe-card">
             <div class="card-header">
-              <h2 class="card-title">Production-Sep'26</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-green"></span>
+                <h2 class="card-title">Production-Aug'26</h2>
+              </div>
+              <span class="card-tag">Monthly Trend</span>
             </div>
             <div class="card-body" id="chart-mhe-production-monthly"></div>
           </div>
@@ -255,7 +350,10 @@
           <!-- Planner Header Banner -->
           <div class="dashboard-card planner-header-card">
             <div class="card-header">
-              <h2 class="card-title">Shift Production Plan & Manpower Allocation</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-blue"></span>
+                <h2 class="card-title">Shift Production Plan & Manpower Allocation</h2>
+              </div>
               <div class="planner-date-badge" id="planner-active-date-badge">Date: 25/08/2026 | All Shifts | All Divisions</div>
             </div>
             <div class="planner-summary-stats">
@@ -269,11 +367,11 @@
               </div>
               <div class="planner-stat-box">
                 <span class="stat-label">Planned MHE</span>
-                <span class="stat-value">4.20 hrs</span>
+                <span class="stat-value" id="planner-planned-mhe">4.20 hrs</span>
               </div>
               <div class="planner-stat-box">
                 <span class="stat-label">Actual MHE</span>
-                <span class="stat-value highlight">4.35 hrs</span>
+                <span class="stat-value highlight" id="planner-actual-mhe">4.35 hrs</span>
               </div>
               <div class="planner-stat-box">
                 <span class="stat-label">Total Manpower</span>
@@ -281,36 +379,92 @@
               </div>
               <div class="planner-stat-box">
                 <span class="stat-label">Line Efficiency</span>
-                <span class="stat-value efficiency">95.1%</span>
+                <span class="stat-value efficiency" id="planner-line-efficiency">95.1%</span>
               </div>
             </div>
           </div>
 
-          <!-- Planner Line Schedule Details Table -->
+          <!-- Planner Formula & Target Configuration Card -->
+          <div class="dashboard-card planner-config-card">
+            <div class="card-header">
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-orange"></span>
+                <h2 class="card-title">MHE Formula &amp; Planned MHE Target</h2>
+              </div>
+              <span id="planner-formula-status" class="formula-status-pill valid">Valid Formula</span>
+            </div>
+            <div class="planner-config-body">
+              <div class="planner-config-field planner-formula-field">
+                <label class="filter-label" for="planner-formula-input">MHE Formula (Expression)</label>
+                <div class="formula-input-row">
+                  <input type="text" id="planner-formula-input" class="config-input" value="(Manpower * 8) / Engines" placeholder="e.g. (Manpower * 8) / Engines">
+                  <div class="formula-var-chips" title="Click to insert variable">
+                    <button type="button" class="var-chip" data-var="Manpower">Manpower</button>
+                    <button type="button" class="var-chip" data-var="Hours">Hours</button>
+                    <button type="button" class="var-chip" data-var="Manhours">Manhours</button>
+                    <button type="button" class="var-chip" data-var="Engines">Engines</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="planner-config-field planner-target-field">
+                <label class="filter-label" for="planner-target-mhe-input">Planned MHE (hrs / engine)</label>
+                <input type="number" id="planner-target-mhe-input" class="config-input" value="4.20" min="0.1" max="100" step="0.05">
+              </div>
+
+              <div class="planner-config-actions">
+                <button type="button" id="btn-save-planner-config" class="btn-apply">Save Formula &amp; Target</button>
+                <button type="button" id="btn-reset-planner" class="btn-reset">Reset Plan Defaults</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Planner Line Schedule & Month-wise Plan Card -->
           <div class="dashboard-card planner-table-card">
             <div class="card-header">
-              <h2 class="card-title">Line Station Schedule & Allocation Status</h2>
+              <div class="card-header-left">
+                <span class="card-accent-dot dot-teal"></span>
+                <h2 class="card-title">Daily Manpower Plan &amp; Line Schedule</h2>
+                <div class="planner-tabs" role="tablist">
+                  <button type="button" id="tab-planner-lines" class="planner-tab active" role="tab">Shift Line Plan</button>
+                  <button type="button" id="tab-planner-monthly" class="planner-tab" role="tab">Month-Wise Daily MP</button>
+                </div>
+              </div>
+              <div class="planner-header-actions">
+                <button type="button" id="btn-save-station-plan" class="btn-apply btn-compact">Save Line Plan</button>
+                <button type="button" id="btn-save-monthly-plan" class="btn-apply btn-compact" style="display:none;">Save Monthly MP</button>
+              </div>
             </div>
             <div class="card-body">
-              <div class="table-responsive">
+              <div id="planner-lines-panel" class="table-responsive">
                 <table class="planner-table">
                   <thead>
                     <tr>
                       <th>Line / Station</th>
                       <th>Shift</th>
-                      <th>Target (Engines)</th>
-                      <th>Actual (Engines)</th>
+                      <th>Planned Engines</th>
+                      <th>Actual Engines</th>
                       <th>Planned MP</th>
                       <th>Present MP</th>
-                      <th>MHE (Target)</th>
-                      <th>MHE (Actual)</th>
-                      <th>Schedule Status</th>
+                      <th>Manhours (P)</th>
+                      <th>Target MHE</th>
+                      <th>Actual MHE</th>
+                      <th>Status</th>
                     </tr>
                   </thead>
                   <tbody id="planner-table-body">
                     <!-- Populated dynamically -->
                   </tbody>
                 </table>
+              </div>
+
+              <div id="planner-monthly-panel" class="monthly-plan-panel" style="display:none;">
+                <div class="monthly-plan-hint">
+                  Enter daily Planned Manpower for <strong id="monthly-plan-context">August 2026</strong>. Saved values automatically update the MHE monthly trend charts.
+                </div>
+                <div id="planner-monthly-grid" class="monthly-plan-grid">
+                  <!-- Populated dynamically -->
+                </div>
               </div>
             </div>
           </div>
@@ -326,7 +480,7 @@
     <div class="modal-card">
       <div class="modal-header">
         <div class="modal-title">
-          <span>⚡ API Integration & Live Data Settings</span>
+          <span>API Integration & Live Data Settings</span>
         </div>
         <button class="modal-close-btn" id="modal-close-btn">&times;</button>
       </div>
@@ -335,7 +489,7 @@
         <div class="api-banner-tip">
           <strong>How to connect your API:</strong><br>
           Toggle <em>"Use Mock / Dummy Data"</em> off and enter your backend server URL below. 
-          When your API endpoints return data, all charts and gauges will automatically reflect your live data!
+          When your API endpoints return data, all charts and gauges will automatically reflect your live data.
         </div>
 
         <div class="config-form-group">
@@ -368,6 +522,7 @@
             <div><strong>GET</strong> /mhe/monthly</div>
             <div><strong>GET</strong> /mhe/production-hourly</div>
             <div><strong>GET</strong> /mhe/production-monthly</div>
+            <div><strong>GET / POST</strong> /planner/plan</div>
           </div>
         </div>
       </div>

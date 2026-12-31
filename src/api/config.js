@@ -48,6 +48,9 @@ export const API_CONFIG = {
     PRODUCTION_HOURLY: '/mhe/production-hourly',
     PRODUCTION_MONTHLY: '/mhe/production-monthly',
 
+    // 3. Planner Screen (SQL DB Plan Data)
+    PLANNER_PLAN: '/planner/plan',
+
     // Combined single endpoint (if your backend returns all data in one call):
     FULL_DASHBOARD: '/dashboard/full'
   }

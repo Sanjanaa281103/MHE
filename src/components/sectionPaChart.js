@@ -47,8 +47,8 @@ export function renderSectionWisePAChart(containerId, data = {}) {
   yTicks.forEach(tick => {
     const yPos = getY(tick);
     yGridHtml += `
-      <line x1="${padding.left}" y1="${yPos}" x2="${svgWidth - padding.right}" y2="${yPos}" stroke="#e0e0e0" stroke-width="1" />
-      <text x="${padding.left - 8}" y="${yPos + 4}" fill="#333" font-size="12" text-anchor="end">${tick}</text>
+      <line x1="${padding.left}" y1="${yPos}" x2="${svgWidth - padding.right}" y2="${yPos}" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="${tick === 0 ? 'none' : '3,3'}" />
+      <text x="${padding.left - 8}" y="${yPos + 4}" fill="#64748b" font-size="11.5" font-weight="600" text-anchor="end">${tick}</text>
     `;
   });
 
@@ -87,14 +87,18 @@ export function renderSectionWisePAChart(containerId, data = {}) {
       `;
     }
 
+    const pLabelInside = pHeight >= 22;
+    const pLabelY = pLabelInside ? pY + 15 : pY - 5;
+    const pLabelFill = pLabelInside ? '#ffffff' : '#333333';
+
     barsHtml += `
       <!-- Planned Bar (Orange) -->
-      <rect x="${pX}" y="${pY}" width="${barWidth}" height="${pHeight}" fill="#d9652a" rx="1" />
-      <text x="${pX + barWidth / 2}" y="${pY + 16}" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">${pVal}</text>
+      <rect x="${pX}" y="${pY}" width="${barWidth}" height="${pHeight}" fill="#ea580c" rx="3" />
+      <text x="${pX + barWidth / 2}" y="${pLabelY}" fill="${pLabelFill}" font-size="10.5" font-weight="bold" text-anchor="middle">${pVal}</text>
 
       <!-- Actual Bar (Green) -->
-      <rect x="${aX}" y="${aY}" width="${barWidth}" height="${aHeight}" fill="#439e38" rx="1" />
-      <text x="${aX + barWidth / 2}" y="${aY - 6}" fill="#333" font-size="11" font-weight="bold" text-anchor="middle">${aVal}</text>
+      <rect x="${aX}" y="${aY}" width="${barWidth}" height="${aHeight}" fill="#16a34a" rx="3" />
+      <text x="${aX + barWidth / 2}" y="${aY - 5}" fill="#0f172a" font-size="10.5" font-weight="bold" text-anchor="middle">${aVal}</text>
 
       <!-- Category Label -->
       ${catTextHtml}
